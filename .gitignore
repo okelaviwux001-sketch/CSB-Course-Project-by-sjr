@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.zip
+*.log
+.env
+.env.*
+node_modules/
+dist/
+test-results*/
+work/

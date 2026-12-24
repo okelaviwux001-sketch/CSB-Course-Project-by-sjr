@@ -1,0 +1,91 @@
+import { test, expect, type Page } from '@playwright/test';
+import { btn, field, openTraining, path } from './neural-steps';
+
+async function reachBuilder(page: Page) {
+  await openTraining(page);
+  await page.getByRole('checkbox',{name:'第 2 行'}).check();
+  await btn(page,'训练一轮').click();
+  await btn(page,'测试 8 张新图').click();
+  await btn(page,'进入 8-7').click();
+}
+test('assemble layers from scratch, inspect independent samples and resume the verified plan', async ({page}) => {
+  test.setTimeout(65000);
+  const errors: string[] = [];
+  const remote: string[] = [];
+  page.on('pageerror',e => errors.push(e.message));
+  page.on('request',r => { if (/^https?:/.test(r.url()) && !['127.0.0.1','localhost'].includes(new URL(r.url()).hostname)) remote.push(r.url()); });
+  await page.goto(path+'&task=layers');
+  await expect(btn(page,'与门 AND')).toBeVisible();
+  await reachBuilder(page);
+  const check = btn(page,'检查并试算');
+  const bars = page.locator('.nb-bars b');
+  await expect(page.locator('.nb-pixels span')).toHaveCount(64);
+  await expect(page.locator('.nb-stepper')).toContainText('1 / 3823');
+  await btn(page,'测试集 1797').click();
+  await field(page,'选择数字').selectOption('8');
+  await expect(page.locator('.nb-stepper')).toContainText('1 / 174');
+  await btn(page,'上一张').click();
+  await expect(page.locator('.nb-stepper')).toContainText('174 / 174');
+  await btn(page,'下一张').click();
+  await btn(page,'训练集 3823').click();
+  await expect(page.locator('.nb-stepper')).toContainText('1 / 380');
+  await field(page,'显示灰度值').check();
+  expect(await page.locator('.nb-pixels span').allTextContents()).toContain('16');
+  await btn(page,'添加隐藏层').click();
+  await btn(page,'添加输入层').click();
+  await btn(page,'添加输出层').click();
+  await check.click();
+  await expect(page.locator('.nc-miss')).toContainText('顺序有误');
+  await btn(page,'左移输入层').click();
+  await check.click();
+  await expect(page.locator('.nc-miss')).toContainText('64 个');
+  await field(page,'输入层大小').selectOption('64');
+  await check.click();
+  await expect(page.locator('.nc-miss')).toContainText('10 个');
+  await page.screenshot({path:'work/neuron-06/检查结构.png',fullPage:true});
+  await field(page,'输出层大小').selectOption('10');
+  await expect(page.getByTestId('param-count')).toContainText('1210');
+  await expect(bars).toHaveCount(10);
+  const before = await bars.allTextContents();
+  await btn(page,'下一张').click();
+  expect(await bars.allTextContents()).not.toEqual(before);
+  await check.click();
+  await expect(page.locator('.nc-pass')).toContainText('搭建通过');
+  await expect(page.locator('.nc-progress')).toHaveText('6 / 7 关');
+  await page.screenshot({path:'work/neuron-06/整层搭建.png',fullPage:true});
+  await field(page,'隐藏层大小').selectOption('32');
+  await expect(page.getByTestId('param-count')).toContainText('2410');
+  await expect(page.locator('.nc-pass')).toHaveCount(0);
+  await btn(page,'删除输入层').click();
+  await expect(bars).toHaveCount(0);
+  await btn(page,'撤销').click();
+  await expect(bars).toHaveCount(10);
+  await page.reload();
+  await expect(field(page,'隐藏层大小')).toHaveValue('32');
+  await btn(page,'恢复通关设计').click();
+  await expect(field(page,'隐藏层大小')).toHaveValue('16');
+  await expect(page.locator('.nc-pass')).toBeVisible();
+  await field(page,'选择数字').selectOption('3');
+  for (const width of [1366,1051,768,390,320]) {
+    await page.setViewportSize({width,height:844});
+    const overflow = await page.evaluate(() => Array.from(document.querySelectorAll('html,.nv-body,.nb-board,.nb-board section,.nb-cell,.nb-slots,.nc-nav'))
+      .filter(el => el.scrollWidth > el.clientWidth + 2).map(el=>el.className));
+    expect(overflow).toEqual([]);
+    if (width === 390) await page.screenshot({path:'work/neuron-06/窄屏.png',fullPage:true});
+  }
+  await page.goto(path);
+  await expect(btn(page,'训练 10 轮')).toBeVisible();
+  await btn(page,'返回搭建').click();
+  await expect(page.locator('.nc-pass')).toContainText('搭建通过');
+  expect(remote).toEqual([]);
+  expect(errors).toEqual([]);
+});
+test('a failed data request can be retried without losing the layout', async ({ page }) => {
+  await page.route(/optdigits[^/]*\.tes($|\?)/,r => r.fulfill({status:404,body:'missing'}), { times:1 });
+  await reachBuilder(page);
+  await expect(page.getByRole('alert')).toContainText('无法加载本机样本');
+  await btn(page,'添加输入层').click();
+  await btn(page,'重新加载样本').click();
+  await expect(page.locator('.nb-pixels span')).toHaveCount(64);
+  await expect(field(page,'输入层大小')).toHaveValue('15');
+});

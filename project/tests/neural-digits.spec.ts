@@ -1,0 +1,90 @@
+import { test, expect } from '@playwright/test';
+import { btn, path, configure, threshold, weight, openDigits, solve4, check4, check6 } from './neural-steps';
+
+test('solve both classifier stages from an empty browser via the game controls', async ({page}) => {
+  test.setTimeout(60000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await openDigits(page);
+  await expect(btn(page, '8-5 补充识别特征')).toBeDisabled();
+  await btn(page, '下圈').click();
+  await btn(page, '数字 9').click();
+  await expect(page.locator('.nd-readout')).toContainText('输出 0');
+  await btn(page, '上圈').click();
+  await expect(page.locator('.nd-readout')).toContainText('输出 1');
+  await btn(page, check4).click();
+  await expect(page.locator('.nc-miss')).toContainText('0 / 4 通过');
+  await btn(page, '下一个错例').click();
+  await expect(btn(page, '数字 6')).toHaveAttribute('aria-pressed', 'true');
+  await solve4(page);
+  await btn(page, '数字 8').click();
+  await page.screenshot({path: 'work/neuron-04/四个数字.png', fullPage: true});
+  await btn(page, '进入 8-5').click();
+  const status = page.getByTestId('features-status');
+  await expect(status).toContainText('0、3、5 的特征相同');
+  await expect(weight(page, 8, 1)).toHaveText('+1');
+  await btn(page, check6).click();
+  await expect(page.locator('.nc-miss')).toContainText('4 / 6 通过');
+  await expect(page.locator('.nd-prediction')).toContainText('识别为 0');
+  await page.screenshot({path:'work/neuron-04/特征冲突.png', fullPage:true});
+  await btn(page, '像素 4').click();
+  await expect(status).toContainText('0、5 的特征相同');
+  await btn(page, '像素 10').click();
+  await expect(status).toContainText('每个数字都有不同的特征组合');
+  await btn(page, '像素 9').click();
+  await expect(page.getByText('已选满', { exact: false })).toBeVisible();
+  await configure(page, 0, [1,1], 3);
+  await threshold(page, 0, true).click();
+  await threshold(page, 0, true).click();
+  await configure(page, 3, [-1,-1,-1,-1]);
+  await threshold(page, 3, false).click();
+  await configure(page, 5, [-1,-1,1,-1]);
+  await btn(page, check6).click();
+  await expect(page.locator('.nc-pass')).toContainText('6 / 6');
+  await expect(page.locator('.nc-progress')).toHaveText('5 / 7 关');
+  await btn(page, '数字 5').click();
+  await page.screenshot({path:'work/neuron-04/六个数字.png', fullPage:true});
+  for (const width of [1024, 760, 390, 320]) {
+    await page.setViewportSize({width, height: 844});
+    const overflow = await page.evaluate(() => ['html','.nv-body','.nd-board','.nd-output'].filter(q => {
+      const el = document.querySelector(q)!;
+      return el.scrollWidth > el.clientWidth + 1;
+    }));
+    expect(overflow).toEqual([]);
+    const fits = await page.locator('.nd-output td button, .nd-output td output').evaluateAll(controls =>
+      controls.every(control => {
+        const cell = control.closest('td')!.getBoundingClientRect();
+        const rect = control.getBoundingClientRect();
+        return rect.left >= cell.left - 1 && rect.right <= cell.right + 1;
+      }));
+    expect(fits).toBe(true);
+    if (width === 390) await page.screenshot({path:'work/neuron-04/窄屏.png', fullPage:true});
+  }
+  await page.setViewportSize({width:1440,height:1000});
+  await btn(page, '像素 4').click();
+  await expect(status).toContainText('3、5 的特征相同');
+  await btn(page, '撤销').click();
+  await expect(page.locator('.nc-pass')).toBeVisible();
+  await btn(page, '重置本题').click();
+  await page.reload();
+  await expect(status).toContainText('0、3、5 的特征相同');
+  await btn(page, '恢复通关设计').click();
+  await expect(page.locator('.nc-pass')).toBeVisible();
+  await page.getByRole('link', {name: '返回工坊'}).click();
+  await expect(page.locator('.nc-shortcut')).toContainText('5 / 7');
+  await page.locator('.nc-shortcut').click();
+  await expect(btn(page, '训练一步')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test('a deep link respects prerequisites and a partially edited design survives a reload', async ({page}) => {
+  await page.goto(path + '&task=features');
+  await expect(btn(page, '与门 AND')).toBeVisible();
+  await openDigits(page);
+  await threshold(page, 0, false).click();
+  await threshold(page, 8, false).click();
+  await btn(page, check4).click();
+  await expect(page.locator('.nc-miss')).toContainText('同时亮起');
+  await page.reload();
+  await expect(page.locator('.nd-prediction')).toContainText('同时亮起');
+  await expect(btn(page, '8-5 补充识别特征')).toBeDisabled();
+});

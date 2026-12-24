@@ -1,0 +1,66 @@
+.nc-course .nl-header { gap: 18px; }
+.nc-course .nl-header h1 { font-size: 17px; padding-left: 18px; }
+.nc-course .nl-board { overflow-y: auto; }
+.nc-course .nl-canvas { min-height: 250px; }
+.nc-course .nl-status { margin-left: 0; }
+.nc-course .nl-tools { padding: 8px 24px; color: var(--muted); font-size: 13px; }
+.nc-course .nl-tools .nl-primary { margin-right: 0; margin-left: auto; font-size: 14px; }
+.nc-course .nl-tools .nc-reset { margin-left: 4px; }
+.nc-nav, .nc-steps, .nc-objective, .nc-hint, .nc-result, .nc-result strong,
+.nc-nav button, .nc-steps button, .nc-result button, .nc-result a, .nc-hint-toggle {
+  display: flex; align-items: center; gap: 7px;
+}
+.nc-nav { margin-left: 12px; }
+.nc-nav button, .nc-steps button { border-radius: 6px; padding: 9px 14px; white-space: nowrap; font-weight: 550; color: var(--muted); }
+.nc-nav button:hover:not(:disabled), .nc-steps button:hover:not(:disabled), .nc-hint-toggle:hover { color: var(--accent); background: #f1f8f4; }
+.nc-nav button[aria-current=step], .nc-steps button[aria-pressed=true] { background: var(--mint); color: var(--accent); }
+.nc-progress { margin-left: auto; color: var(--accent); font-weight: 600; font-size: 13px; }
+.nc-goal { padding: 18px 25px 10px; }
+.nc-goal>p { font-size: 16px; font-weight: 550; margin-top: 10px; }
+.nc-objective { justify-content: space-between; }
+.nc-objective h2 { font-size: 15px; color: var(--accent); }
+.nc-steps button, .nc-hint-toggle { border-radius: 6px; padding: 5px 10px; font-size: 13px; }
+.nc-steps button span { display: grid; place-items: center; border: 1px solid currentColor; width: 16px; height: 16px; font-size: 11px; border-radius: 50%; }
+.nc-hint-toggle { margin-left: auto; color: var(--accent); }
+.nc-hint { background: #f5f8f7; border-radius: 7px; padding: 10px 14px; margin-top: 11px; font-size: 13px; gap: 12px; }
+.nc-hint span { white-space: nowrap; color: var(--muted); }
+.nc-hint button { flex-shrink: 0; margin-left: auto; color: var(--accent); font-weight: 600; }
+.nc-result { flex-shrink: 0; padding: 11px 25px; font-size: 13px; gap: 14px; }
+.nc-result strong, .nc-result a, .nc-result button { white-space: nowrap; }
+.nc-result a, .nc-result button { margin-left: auto; color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; padding: 3px 0; }
+.nc-pass { background: #e7f6ee; color: #165b47; }
+.nc-miss { background: #fff3e2; color: #91470c; }
+.nc-course .nl-readout { flex-shrink: 0; }
+.nc-course .nl-cases-list button small { display: block; margin-top: 2px; font-size: 12px; }
+.nc-course .nl-cases-list button.nc-wrong { border-color: #d99454; }
+.nc-course .nl-cases-list button.nc-wrong b { color: #9b4418; background: none; }
+.nc-course .nl-cases-list button.nc-wrong[aria-pressed=true] { background: #fff1dc; color: #904519; }
+@media (max-width: 1100px) {
+  .nc-course .nl-header { padding: 10px 16px; gap: 12px; }
+  .nc-nav { margin-left: 0; }
+  .nc-nav button { padding: 8px; font-size: 13px; }
+  .nc-course .nl-tools { padding: 7px 14px; }
+}
+@media (max-width: 900px) {
+  .nc-course .nl-header { flex-wrap: wrap; }
+  .nc-nav { width: 100%; order: 5; }
+  .nc-nav button { flex: 1; justify-content: center; }
+  .nc-goal { padding: 14px 16px 5px; }
+  .nc-hint, .nc-result { flex-wrap: wrap; gap: 5px 12px; }
+  .nc-result { padding: 10px 16px; }
+  .nc-hint p { order: 3; width: 100%; }
+}
+@media (max-width: 580px) {
+  .nc-course .nl-header { gap: 9px; padding: 10px 12px; }
+  .nc-course .nl-header a, .nc-progress { font-size: 12px; gap: 3px; }
+  .nc-course .nl-header h1 { font-size: 15px; padding-left: 9px; }
+  .nc-course .nl-tools { padding: 8px 10px; gap: 2px; }
+  .nc-course .nl-tools button { font-size: 12px; gap: 3px; padding: 0 6px; min-width: 28px; }
+  .nc-course .nl-tools .nl-primary { font-size: 13px; }
+  .nc-goal>p { font-size: 14px; }
+  .nc-steps button, .nc-hint-toggle { gap: 5px; padding: 5px 7px; font-size: 12px; }
+  .nc-nav button { font-size: 12px; padding: 8px 3px; gap: 4px; }
+  .nc-nav { gap: 3px; }
+  .nc-course .nl-canvas { height: clamp(246px, 36dvh, 350px); }
+  .nc-result { font-size: 12px; }
+}

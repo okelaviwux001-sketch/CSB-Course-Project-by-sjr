@@ -1,0 +1,47 @@
+.nr-body .nv-row h2 { color:var(--accent); font-size:15px }
+.nr-body button, .nr-tools, .nr-stat, .nr-meta, .nr-miss, .nr-answer { display:flex; align-items:center; gap:7px }
+.nr-tools { flex-wrap:wrap }
+.nr-body button { padding:6px 10px; border-radius:6px; border:1px solid #cddbd7; font-size:13px; min-height:34px; justify-content:center }
+.nr-body button:not(:disabled):hover { border-color:var(--accent); color:var(--accent); background:var(--mint) }
+.nr-body .nr-main { color:white; background:var(--accent); border-color:var(--accent); font-weight:600 }
+.nr-body button:disabled { opacity:.5 }
+.nr-board,.nr-body .nv-how { width:min(1250px, calc(100% - 50px)); margin-inline:auto }
+.nr-board { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); border:1px solid var(--rule); background:#fff; border-radius:12px; margin-top:clamp(18px,4vh,42px) }
+.nr-board section { padding:25px clamp(14px,1.6vw,26px); min-width:0 }
+.nr-board section+section { border-left:1px solid var(--rule) }
+.nr-board p, .nr-board details { color:var(--muted); font-size:13px; line-height:1.65; margin-top:10px }
+.nr-board summary { color:var(--accent); cursor:pointer; margin-top:18px }
+.nr-board .nr-good,.nr-body a { color:var(--accent) }
+.nr-board .nr-bad { color:#984515 }
+.nr-board section>h2+p { min-height:43px }
+.nr-stat,.nr-meta { justify-content:space-between; color:var(--muted); margin:12px 0; font-size:13px }
+.nr-stat { margin:22px 0 16px; background:#f1f8f5; padding:13px 15px; border-radius:8px }
+.nr-stat strong { font-size:26px; color:var(--accent) }
+.nr-chart { height:147px; display:flex; gap:3px; border-bottom:1px solid #b6c5bf; align-items:flex-end; background:linear-gradient(#e6eeeb 1px,transparent 1px) 0 0 / 100% 25%; }
+.nr-chart i { flex:1; max-width:26px; background:#238872; border-radius:3px 3px 0 0 }
+.nr-chart span { align-self:center; margin:auto; color:var(--muted); background:white; padding:6px; font-size:13px }
+.nr-board .nr-note { background:#f6f9f8; padding:12px; border-radius:7px; margin-top:20px }
+.nr-miss,.nr-answer { margin-top:18px; padding:14px; gap:16px; background:#f5f8f7; border-radius:8px }
+.nr-grid { flex-shrink:0; display:grid; grid-template-columns:repeat(8,1fr); width:86px; gap:1px; border:1px solid var(--rule); background:white }
+.nr-grid span { aspect-ratio:1 }
+.nr-miss strong,.nr-answer strong { display:block; margin:6px 0; font-size:15px }
+.nr-miss small { color:var(--muted) }
+.nr-miss button { background:white; padding:4px 6px; min-height:28px }
+.nr-pad { display:block; width:min(100%,240px); aspect-ratio:1; margin:18px auto 13px; background:#fcfefd; border-radius:8px; outline:1.5px solid #aacac1; cursor:crosshair; touch-action:none; user-select:none; -webkit-user-select:none }
+.nr-write .nr-tools { justify-content:center }
+.nr-answer p { margin:0 }
+.nr-answer strong { color:var(--accent); font-size:20px; margin:0 0 4px }
+.nr-answer>div:not(.nr-grid) span { display:inline-block; margin-right:9px; color:#41645a; font-size:12px; white-space:nowrap }
+@media(max-width:1000px){
+  .nr-board {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nr-board .nr-write {grid-column:1/-1;border-top:1px solid var(--rule);border-left:0}
+}
+@media(max-width:680px){
+  .nr-board,.nr-body .nv-how { width:calc(100% - 18px) }
+  .nr-board {grid-template-columns:minmax(0,1fr)}
+  .nr-board section {padding:16px 13px}
+  .nr-board section+section {border-top:1px solid var(--rule);border-left:0}
+  .nr-body button { padding:6px 8px; font-size:12px }
+  .nr-stat {margin-top:12px}
+  .nr-chart {height:105px;gap:2px}
+}

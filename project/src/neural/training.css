@@ -1,0 +1,60 @@
+.nt-body .nv-row h2 { font-size: 15px; color: var(--accent); }
+.nt-controls, .nt-panels, .nt-results, .nt-body .nv-how { width: min(1210px, calc(100% - 48px)); margin-inline: auto; }
+.nt-controls, .nt-controls button, .nt-count { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.nt-controls { margin-block: 20px 14px; }
+.nt-controls button { padding: 7px 12px; background: white; border: 1px solid #cbdad5; border-radius: 6px; font-size: 14px; }
+.nt-controls button:hover:not(:disabled) { border-color: var(--accent); }
+.nt-controls button.nt-primary { background: var(--accent); color: white; }
+.nt-controls span { margin-left: auto; font-weight: 600; }
+.nt-controls small { color: var(--muted); font-size: 13px; }
+.nt-controls button:disabled { opacity: .52; }
+.nt-panels, .nt-results { display: grid; border: 1px solid var(--rule); background: white; border-radius: 12px; }
+.nt-panels { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.nt-panels section, .nt-results { padding: 22px clamp(14px,1.65vw,26px); min-width: 0; }
+.nt-panels section+section { border-left: 1px solid var(--rule); }
+.nt-panels p, .nt-note { margin-top: 7px; line-height: 1.55; font-size: 13px; color: var(--muted); }
+.nt-panels .nt-note { margin-top: 16px; background: #f3f8f6; padding: 11px 13px; border-radius: 7px; color: #375d52; }
+.nt-pair, .nt-update { margin-top: 18px; font-size: 13px; text-align: center; }
+.nt-pair { display: grid; grid-template-columns: minmax(68px, .9fr) 1fr 1fr; align-items: center; row-gap: 3px; }
+.nt-pair>div { display: grid; grid-template-columns: subgrid; grid-column: 1/-1; align-items: center; border-radius: 5px; }
+.nt-pair>div.nt-on { background: var(--mint); }
+.nt-pair label { display: flex; align-items: center; gap: 4px; justify-content: center; cursor: pointer; padding-block: 8px; }
+.nt-pair input { width: 15px; height: 15px; accent-color: var(--accent); }
+.nt-body .nv-pixels { margin: 0 auto; gap: 2px; width: min(94%,105px); }
+.nt-body .nv-pixels>* { border-radius: 4px; }
+.nt-pair .nv-pixels { width: min(88%,92px); margin-block: 3px; }
+.nt-pair>div:not(.nt-on) .nv-black { background: #7a8b86; border-color: #7a8b86; }
+.nt-update { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nt-update .nv-pixels { margin-top: 12px; }
+.nt-body .nt-positive { background: var(--mint); color: var(--accent); }
+.nt-body .nt-negative { background: #fff0df; color: #a3470f; }
+.nt-body .nt-hidden { background: #fff; color: #8b9c98; border-style: dashed; }
+.nt-changed { outline: 2px solid currentColor; outline-offset: -2px; }
+.nt-count { margin-top: 25px; color: var(--muted); gap: 12px; font-size: 13px; }
+.nt-count strong { font-size: 30px; color: var(--accent); }
+.nt-plot { display: flex; height: 175px; align-items: end; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.nt-plot>div { min-width: 0; flex: 1; max-width: 52px; display: grid; gap: 4px; text-align: center; font-size: 12px; }
+.nt-plot i { display:block; margin: auto; width: 80%; max-width: 34px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.nt-plot>div:first-child i { background: #9cafa9; }
+.nt-plot small { color: var(--muted); font-size: 11px; }
+.nt-results { margin-top: 14px; }
+.nt-results>div { margin-top: 12px; display: grid; grid-template-columns: repeat(8,1fr); gap: 8px; }
+.nt-results>div>div { display: grid; justify-items: center; gap: 4px; border-radius: 6px; padding: 10px 0; font-size: 13px; }
+.nt-results .nv-pixels { width: 35px; }
+.nt-results .nv-pixels>* { border-radius: 2px; }
+@media(max-width: 940px) {
+  .nt-panels { grid-template-columns: 1fr 1fr; }
+  .nt-panels section:last-child { grid-column: 1/-1; border-left: none; border-top: 1px solid var(--rule); }
+  .nt-controls span { margin-left: 0; }
+  .nt-results>div { grid-template-columns: repeat(4,1fr); }
+}
+@media(max-width: 640px) {
+  .nt-controls, .nt-panels, .nt-results, .nt-body .nv-how { width: calc(100% - 18px); }
+  .nt-panels { grid-template-columns: 1fr; }
+  .nt-panels section+section { border-left: 0; border-top: 1px solid var(--rule); }
+  .nt-controls { gap: 6px; margin-block: 12px; }
+  .nt-controls button { padding: 7px 8px; font-size: 13px; gap: 4px; }
+  .nt-controls span, .nt-controls small { font-size: 12px; }
+  .nt-panels section, .nt-results { padding: 15px 12px; }
+  .nt-plot>div:first-child { min-width: 26px; }
+}
