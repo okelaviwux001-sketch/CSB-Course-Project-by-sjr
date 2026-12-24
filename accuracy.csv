@@ -1,0 +1,4 @@
+hidden,parameters,epochs,train_total,train_correct,test_total,test_correct,test_errors,accuracy_percent,correct_digit_0,correct_digit_1,correct_digit_2,correct_digit_3,correct_digit_4,correct_digit_5,correct_digit_6,correct_digit_7,correct_digit_8,correct_digit_9
+8,610,10,3823,3605,1797,1623,174,90.32,172,156,169,161,178,167,164,149,145,162
+16,1210,10,3823,3728,1797,1690,107,94.05,175,167,171,168,178,176,166,162,157,170
+32,2410,10,3823,3721,1797,1697,100,94.44,173,169,170,168,178,180,174,162,156,167

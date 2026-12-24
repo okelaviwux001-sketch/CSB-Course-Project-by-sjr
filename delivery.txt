@@ -1,0 +1,9 @@
+> logic-workshop@0.1.0 test:e2e
+> playwright test --config=playwright.delivery.config.ts --output=test-results-chapter-8-delivery --reporter=list
+
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/delivery.e2e.ts:4:1 › production release runs offline with full main/extension save and isolated assembly workflow (27.4s)
+
+  1 passed (27.8s)
